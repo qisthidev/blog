@@ -25,6 +25,21 @@ faqs:
 
 ![PgBouncer Connection Pooling](../../assets/images/pgbouncer-pooling.png)
 
+## PgBouncer Pooling Modes at a Glance
+
+PgBouncer has three pooling modes, set with `pool_mode`. The difference is when a server connection goes back to the pool.
+
+| | Session | Transaction | Statement |
+| :--- | :--- | :--- | :--- |
+| **`pool_mode` value** | `session` (default) | `transaction` | `statement` |
+| **Server connection returns to the pool** | After the client disconnects | After the transaction finishes | After each query finishes |
+| **Multi-statement transactions** | Allowed | Allowed | Disallowed |
+| **Session-level features** (`SET`/`RESET`, `LISTEN`, `PREPARE`/`DEALLOCATE`, `WITH HOLD` cursors, session advisory locks) | Work | Never work | Cannot persist, because the server connection can change after every query |
+| **Server connection assigned to a client** | For the whole client session | Only while a transaction runs | Only while a single query runs |
+| **This guide's recommendation for Laravel** | Only if you need session state | Default choice for web traffic | Not suitable: [`DB::transaction()`](https://laravel.com/docs/12.x/database#database-transactions) runs several statements in one transaction |
+
+Sources: [`pool_mode`](https://www.pgbouncer.org/config.html#pool_mode) in the PgBouncer configuration reference and the [SQL feature map for pooling modes](https://www.pgbouncer.org/features.html#sql-feature-map-for-pooling-modes). The last row is this guide's own advice, explained in [Recommendation Per Use Case](#recommendation-per-use-case). The rest of this article explains the session and transaction columns in detail.
+
 ## The Connection Exhaustion Problem
 
 In modern stateless web applications built on top of Laravel, standard PHP deployments establish a new database connection for every single HTTP request. This constant connection churn hits PostgreSQL hard, rapidly depleting its `max_connections` limit and triggering sudden `FATAL: sorry, too many clients already` errors during high traffic.
