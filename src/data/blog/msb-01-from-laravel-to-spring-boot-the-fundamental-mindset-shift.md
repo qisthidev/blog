@@ -30,6 +30,26 @@ If you're a Laravel developer reading this, you're likely in one of three camps:
 
 Regardless of which camp you're in, this series is designed to bridge the gap between where you are and where the enterprise market demands you to be.
 
+## Laravel vs Spring Boot: Side by Side
+
+Here is how the two stacks line up before we get into the three mindset shifts. Each Laravel feature you rely on has a Spring Boot counterpart, but not always a single one.
+
+| | Laravel | Spring Boot |
+| :--- | :--- | :--- |
+| **Language** | PHP | Java (Kotlin is also supported) |
+| **Runtime model** | Fresh application state per request with PHP-FPM; [Octane](https://laravel.com/docs/12.x/octane) boots the app once and keeps it in memory | One long-running application serves all requests |
+| **Web server** | Nginx or Apache with PHP-FPM, or an Octane server | [Embedded web server](https://docs.spring.io/spring-boot/how-to/webserver.html) inside the application (Tomcat by default) |
+| **Dependency injection** | [Service container](https://laravel.com/docs/12.x/container) | [Spring IoC container](https://docs.spring.io/spring-framework/reference/core/beans/introduction.html), usually constructor injection |
+| **Database access** | [Eloquent ORM](https://laravel.com/docs/12.x/eloquent): each table has a Model | [Spring Data JPA](https://docs.spring.io/spring-boot/reference/data/sql.html) with Hibernate by default |
+| **Schema changes** | [Migrations](https://laravel.com/docs/12.x/migrations) built in | [Flyway or Liquibase](https://docs.spring.io/spring-boot/how-to/data-initialization.html) |
+| **Command line** | [Artisan](https://laravel.com/docs/12.x/artisan) | Maven or Gradle tasks, plus [Spring Initializr](https://start.spring.io/) to generate projects |
+| **Dependencies** | Composer | Maven or Gradle |
+| **Templates** | [Blade](https://laravel.com/docs/12.x/blade) | Thymeleaf and other template engines, or a JSON-only API |
+| **Authentication** | [Sanctum](https://laravel.com/docs/12.x/sanctum) and starter kits | [Spring Security](https://docs.spring.io/spring-security/reference/index.html) |
+| **Scheduled tasks** | [Task scheduler](https://laravel.com/docs/12.x/scheduling) | [`@Scheduled`](https://docs.spring.io/spring-framework/reference/integration/scheduling.html) |
+| **Monitoring** | Telescope and Horizon (separate packages) | [Actuator](https://docs.spring.io/spring-boot/reference/actuator/index.html) |
+| **Testing** | [PHPUnit or Pest](https://laravel.com/docs/12.x/testing) out of the box | [JUnit Jupiter and AssertJ](https://docs.spring.io/spring-boot/reference/testing/index.html) through `spring-boot-starter-test` |
+
 ## The Enterprise Reality Check
 
 Let's address the elephant in the room: **enterprise software development is dominated by Java**. While Laravel excels in rapid web application development, Spring Boot has become the de facto standard for building large-scale, distributed systems in industries like finance, healthcare, and enterprise SaaS.
