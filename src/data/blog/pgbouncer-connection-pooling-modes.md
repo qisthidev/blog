@@ -35,11 +35,10 @@ PgBouncer has three pooling modes, set with `pool_mode`. The difference is when 
 | **Server connection returns to the pool** | After the client disconnects | After the transaction finishes | After each query finishes |
 | **Multi-statement transactions** | Allowed | Allowed | Disallowed |
 | **Session-level features** (`SET`/`RESET`, `LISTEN`, `PREPARE`/`DEALLOCATE`, `WITH HOLD` cursors, session advisory locks) | Work | Never work | Cannot persist, because the server connection can change after every query |
-| **Client multiplexing** | Low: one server connection per connected client | High | Highest, but only for single-statement autocommit queries |
-| **Typical fit** | Apps that depend on session state | Web apps with many short-lived clients, such as PHP-FPM | Strict autocommit-only workloads |
-| **Laravel** | Works, with little pooling benefit | Recommended | Not suitable: `DB::transaction()` needs multi-statement transactions |
+| **Server connection assigned to a client** | For the whole client session | Only while a transaction runs | Only while a single query runs |
+| **This guide's recommendation for Laravel** | Only if you need session state | Default choice for web traffic | Not suitable: [`DB::transaction()`](https://laravel.com/docs/12.x/database#database-transactions) runs several statements in one transaction |
 
-Sources: [`pool_mode`](https://www.pgbouncer.org/config.html#pool_mode) in the PgBouncer configuration reference and the [SQL feature map for pooling modes](https://www.pgbouncer.org/features.html#sql-feature-map-for-pooling-modes). The rest of this article explains the session and transaction columns in detail.
+Sources: [`pool_mode`](https://www.pgbouncer.org/config.html#pool_mode) in the PgBouncer configuration reference and the [SQL feature map for pooling modes](https://www.pgbouncer.org/features.html#sql-feature-map-for-pooling-modes). The last row is this guide's own advice, explained in [Recommendation Per Use Case](#recommendation-per-use-case). The rest of this article explains the session and transaction columns in detail.
 
 ## The Connection Exhaustion Problem
 

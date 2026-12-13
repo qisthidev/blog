@@ -40,7 +40,7 @@ Here is how the two stacks line up before we get into the three mindset shifts. 
 | **Runtime model** | Fresh application state per request with PHP-FPM; [Octane](https://laravel.com/docs/12.x/octane) boots the app once and keeps it in memory | One long-running application serves all requests |
 | **Web server** | Nginx or Apache with PHP-FPM, or an Octane server | [Embedded web server](https://docs.spring.io/spring-boot/how-to/webserver.html) inside the application (Tomcat by default) |
 | **Dependency injection** | [Service container](https://laravel.com/docs/12.x/container) | [Spring IoC container](https://docs.spring.io/spring-framework/reference/core/beans/introduction.html), usually constructor injection |
-| **Database access** | [Eloquent ORM](https://laravel.com/docs/12.x/eloquent): each table has a Model | [Spring Data JPA](https://docs.spring.io/spring-boot/reference/data/sql.html) with Hibernate by default |
+| **Database access** | [Eloquent ORM](https://laravel.com/docs/12.x/eloquent): each table has a Model | [Spring Data JPA](https://docs.spring.io/spring-boot/reference/data/sql.html) with Hibernate, which `spring-boot-starter-data-jpa` includes |
 | **Schema changes** | [Migrations](https://laravel.com/docs/12.x/migrations) built in | [Flyway or Liquibase](https://docs.spring.io/spring-boot/how-to/data-initialization.html) |
 | **Command line** | [Artisan](https://laravel.com/docs/12.x/artisan) | Maven or Gradle tasks, plus [Spring Initializr](https://start.spring.io/) to generate projects |
 | **Dependencies** | Composer | Maven or Gradle |
